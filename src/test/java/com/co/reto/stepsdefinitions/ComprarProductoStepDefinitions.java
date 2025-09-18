@@ -20,10 +20,7 @@ public class ComprarProductoStepDefinitions {
     @Dado("el usuario inicia sesion en la pagina")
     public void elUsuarioIniciaSesionEnLaPagina() {
         OnStage.theActorInTheSpotlight().attemptsTo(
-                IniciarSesion.conCredenciales(
-                        Credenciales.USUARIO.getValor(),
-                        Credenciales.CONTRASENA.getValor()
-                )
+                IniciarSesion.conCredenciales()
         );
     }
 
@@ -33,11 +30,7 @@ public class ComprarProductoStepDefinitions {
                 AgregarProductos.alCarrito()
         );
         OnStage.theActorInTheSpotlight().attemptsTo(
-                FinalizarCompra.conDatos(
-                        DatosCompra.NOMBRE.getValor(),
-                        DatosCompra.APELLIDO.getValor(),
-                        DatosCompra.CODIGO_POSTAL.getValor()
-                )
+                FinalizarCompra.conDatos()
         );
     }
 
