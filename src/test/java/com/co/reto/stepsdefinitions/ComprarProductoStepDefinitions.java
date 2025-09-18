@@ -1,6 +1,7 @@
 package com.co.reto.stepsdefinitions;
 
 import com.co.reto.tasks.AgregarProductos;
+import com.co.reto.tasks.FinalizarCompra;
 import com.co.reto.tasks.IniciarSesion;
 import io.cucumber.java.es.Cuando;
 import io.cucumber.java.es.Dado;
@@ -20,6 +21,9 @@ public class ComprarProductoStepDefinitions {
     public void compraUnProducto() {
         OnStage.theActorInTheSpotlight().attemptsTo(
                 AgregarProductos.alCarrito()
+        );
+        OnStage.theActorInTheSpotlight().attemptsTo(
+                FinalizarCompra.conDatos("Juan", "Pérez", "110011")
         );
     }
 
