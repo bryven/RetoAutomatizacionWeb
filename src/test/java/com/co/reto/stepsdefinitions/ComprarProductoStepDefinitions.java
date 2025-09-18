@@ -1,14 +1,18 @@
 package com.co.reto.stepsdefinitions;
 
+import com.co.reto.tasks.IniciarSesion;
 import io.cucumber.java.es.Cuando;
 import io.cucumber.java.es.Dado;
 import io.cucumber.java.es.Entonces;
+import net.serenitybdd.screenplay.actors.OnStage;
 
 public class ComprarProductoStepDefinitions {
 
     @Dado("el usuario inicia sesion en la pagina")
     public void elUsuarioIniciaSesionEnLaPagina() {
-
+        OnStage.theActorInTheSpotlight().attemptsTo(
+                IniciarSesion.conCredenciales("standard_user", "secret_sauce")
+        );
     }
 
     @Cuando("compra un producto")
