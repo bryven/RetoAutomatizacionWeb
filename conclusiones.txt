@@ -1,0 +1,25 @@
+CONCLUSIONES DEL PROYECTO
+
+1. El flujo de compra en la página https://www.saucedemo.com/ fue automatizado con éxito utilizando Serenity BDD y el patrón Screenplay.
+   - Se implementaron tareas (Tasks), preguntas (Questions) y PageObjects.
+
+2. La configuración de Serenity (serenity.conf) se ajustó para capturar pantallazos después de cada paso (AFTER_EACH_STEP), lo que facilita el análisis detallado en los reportes.
+
+3. Se organizaron los selectores de interfaz de usuario (Targets) siguiendo buenas prácticas de nombrado:
+   - Prefijos como TXT_, BTN_, LBL_, etc., que indican claramente el tipo de elemento.
+
+4. Se centralizaron valores constantes en Enums (Credenciales, DatosCompra, Mensajes) para mejorar mantenibilidad y evitar valores "hardcodeados".
+
+5. Hallazgo importante:
+   - La aserción de la automatización falla en el paso final de verificación del mensaje de confirmación de la compra.
+   - Esperado: "THANK YOU FOR YOUR ORDER"
+   - Obtenido: "Thank you for your order!"
+   - La diferencia en mayúsculas/minúsculas y el signo de exclamación al final genera el error.
+
+6. Recomendación de mejora:
+   - Ajustar la validación para que sea menos estricta a las diferencias de capitalización y puntuación.
+   - Opciones sugeridas:
+     a) Usar comparación ignorando mayúsculas/minúsculas (equalsIgnoreCase en Java o Matchers.equalToIgnoringCase).
+     b) Usar una validación parcial con 'contains' para verificar que el mensaje esperado esté presente, sin exigir coincidencia exacta de formato.
+
+En conclusión, el flujo funciona correctamente, pero la validación debe ser ajustada para alinearse con la respuesta real de la aplicación. o el mensaje de real de la aplicacion deberia cambiar para justarse al esperado en la automatizacion.
