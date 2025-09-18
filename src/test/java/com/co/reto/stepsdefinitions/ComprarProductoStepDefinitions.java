@@ -1,5 +1,8 @@
 package com.co.reto.stepsdefinitions;
 
+import com.co.reto.enums.Credenciales;
+import com.co.reto.enums.DatosCompra;
+import com.co.reto.enums.MensajesEsperados;
 import com.co.reto.questions.MensajeConfirmacion;
 import com.co.reto.tasks.AgregarProductos;
 import com.co.reto.tasks.FinalizarCompra;
@@ -17,7 +20,10 @@ public class ComprarProductoStepDefinitions {
     @Dado("el usuario inicia sesion en la pagina")
     public void elUsuarioIniciaSesionEnLaPagina() {
         OnStage.theActorInTheSpotlight().attemptsTo(
-                IniciarSesion.conCredenciales("standard_user", "secret_sauce")
+                IniciarSesion.conCredenciales(
+                        Credenciales.USUARIO.getValor(),
+                        Credenciales.CONTRASENA.getValor()
+                )
         );
     }
 
@@ -27,7 +33,11 @@ public class ComprarProductoStepDefinitions {
                 AgregarProductos.alCarrito()
         );
         OnStage.theActorInTheSpotlight().attemptsTo(
-                FinalizarCompra.conDatos("Juan", "Pérez", "110011")
+                FinalizarCompra.conDatos(
+                        DatosCompra.NOMBRE.getValor(),
+                        DatosCompra.APELLIDO.getValor(),
+                        DatosCompra.CODIGO_POSTAL.getValor()
+                )
         );
     }
 
@@ -35,7 +45,7 @@ public class ComprarProductoStepDefinitions {
     public void seMuestraElMensajeDeConfirmacionDeLaOrden() {
         OnStage.theActorInTheSpotlight().should(
                 seeThat(MensajeConfirmacion.es(),
-                        equalTo("THANK YOU FOR YOUR ORDER"))
+                        equalTo(MensajesEsperados.ORDEN_EXITOSA.getValor()))
         );
     }
 }
