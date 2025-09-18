@@ -1,5 +1,6 @@
 package com.co.reto.stepsdefinitions;
 
+import com.co.reto.tasks.AgregarProductos;
 import com.co.reto.tasks.IniciarSesion;
 import io.cucumber.java.es.Cuando;
 import io.cucumber.java.es.Dado;
@@ -17,7 +18,9 @@ public class ComprarProductoStepDefinitions {
 
     @Cuando("compra un producto")
     public void compraUnProducto() {
-
+        OnStage.theActorInTheSpotlight().attemptsTo(
+                AgregarProductos.alCarrito()
+        );
     }
 
     @Entonces("se muestra el mensaje de confirmacion de la orden")
